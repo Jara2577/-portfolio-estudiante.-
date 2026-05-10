@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio - Lucas Jara</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 60px 20px;
+    animation: fadeIn 2s ease-in;
+}
+
+h1 {
+    font-size: 3em;
+}
+
+section {
+    padding: 40px 20px;
+    max-width: 800px;
+    margin: auto;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+button {
+    background: #38bdf8;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0ea5e9;
+    transform: scale(1.1);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #020617;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s;
+}
+
+.fade.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Lucas Jara</h1>
+    <p>Estudiante de Desarrollo de Software - 21 años</p>
+    <button onclick="saludo()">Saludar</button>
+</header>
+
+<section class="fade">
+    <h2>Sobre mí</h2>
+    <div class="card">
+        Estoy empezando en el mundo de la programación. Me gusta aprender desarrollo web, aplicaciones y crear proyectos nuevos.
+    </div>
+</section>
+
+<section class="fade">
+    <h2>Lenguajes y Tecnologías</h2>
+    <div class="card">JavaScript</div>
+    <div class="card">Python</div>
+    <div class="card">Dart</div>
+    <div class="card">Flutter</div>
+</section>
+
+<section class="fade">
+    <h2>Proyectos</h2>
+    <div class="card">
+        🎮 Juego desarrollado en primer año con lógica de programación
+    </div>
+    <div class="card">
+        ☕ App de café desarrollada en segundo año utilizando Flutter
+    </div>
+</section>
+
+<section class="fade">
+    <h2>Contacto</h2>
+    <div class="card">Email: lucasjjara@gmail.com</div>
+    <div class="card">Instagram: @jara_2577</div>
+</section>
+
+<footer>
+    <p>© 2026 Lucas Jara</p>
+</footer>
+
+<script>
+function saludo() {
+    alert("¡Hola! Gracias por visitar mi portafolio 😄");
+}
+
+const faders = document.querySelectorAll('.fade');
+
+window.addEventListener('scroll', () => {
+    faders.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+            el.classList.add('visible');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
